@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\title{One reading for many fields of realization\\
+\large A sharp generic degree for differential generators}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On any irreducible affine variety of dimension $r$ in characteristic
+zero with a nonzero rational vector field, a generic polynomial of
+degree at most $r+1$ generates the function field with its first
+$r$ derivatives. Both numbers are sharp for generic observations when $r\ge2$.
+For partial coordinates we give a separate interpolation bound.
+We apply the construction to competing period realizations and
+combine it with a rational support test for implicit exponential
+systems. Only the applications require frontier preprints.
+\end{abstract}
+
+\section{Recovering a state from one reading}
+Let $k$ be algebraically closed of characteristic zero and
+$L=k(x_1,\ldots,x_m)$ of transcendence degree $r\ge1$.
+Let $D$ be any nonzero $k$-derivation of $L$. Generic means on
+a nonempty Zariski open in the indicated affine coefficient space,
+so in particular rational coefficients are possible.
+\begin{theorem}\label{full}
+For generic polynomials $P$ of degree at most $r+1$,
+\[
+                L=k(P(x),DP(x),\ldots,D^r P(x)).
+\]
+For $r\ge2$ no smaller degree suffices uniformly for a generic
+polynomial, and $r$ derivatives are necessary uniformly, even
+allowing arbitrarily high degree.
+\end{theorem}
+\begin{proof}
+Use the irreducible affine locus $X$ of $x$ and shrink to a smooth
+open where the vector field is regular and nonvanishing. On
+distinct pairs $p,q$ consider the $r+1$ linear conditions
+\[
+                  D^jP(p)=D^jP(q)\quad(0\le j\le r).
+\]
+When the velocity at $p$ is not parallel to the chord $q-p$,
+choose affine forms $A,B$ with $A(p)=A(q)=0$, $DA(p)\ne0$,
+$B(q)=0$, $B(p)=1$. For $0\le j\le r$, $BA^j$ gives zero
+differences through order $j-1$ and difference
+$j!\,DA(p)^j$ at order $j$. Thus the rank is $r+1$.
+
+For $r\ge2$ the parallel pairs have dimension at most $r+1$
+(one line for each $p$). Here the rank is at least two:
+use $B$ and $(B-1)B^2$, since $DB(p)\ne0$ in the parallel
+case. For $r=1$ fix a linear coordinate $s$ with $Ds\ne0$,
+shrinking as necessary. On parallel pairs $s(p)\ne s(q)$.
+The two columns $s,s^2$ have determinant up to sign
+$(s(p)-s(q))^2(Ds(p)+Ds(q))$. The exceptional sum-zero set
+has dimension at most one since $X\times X$ is irreducible
+and the sum does not vanish on the diagonal. Rank there is
+at least one.
+
+Writing $N$ for coefficient dimension, every part of the pair
+incidence has dimension at most $N+r-1$. Thus for generic
+coefficients the points admitting a distinct partner lie in
+a set of dimension at most $r-1$. Generic injectivity gives
+birationality onto the image by characteristic zero.
+
+For sharpness take $L=k(t,u_1,\ldots,u_{r-1})$, $D=\partial_t$.
+For degree $\le r$ the top derivative is constant. The remaining
+$r$ outputs in reverse order have degrees at most $1,\ldots,r$.
+Generically their top forms have no common projective zero.
+Indeed for the homogeneous part $H$ of degree $r$, on $u\ne0$
+the $r$ conditions on $H$ are independent, as is seen by restricting
+$H$ to the line $(t+s,u)$ and using monomials
+$t^j u_i^{r-j}$ for a nonzero $u_i$ and $0\le j<r$.
+The projective parameter has dimension $r-1$. At $u=0$ the
+nonzero coefficient of $t^r$ suffices. Hence the map is finite
+of degree $r!$ by homogenizing each fiber separately and applying
+B\'ezout (no points at infinity, and a positive-dimensional
+projective fiber would meet infinity). Higher derivatives give
+nothing. Smaller degrees give too few nonconstant outputs.
+Finally $r$ readings including order zero, instead of $r+1$,
+can fail generically even for high degree: the same top-form
+argument for degree $d\ge r$ gives degree
+$d(d-1)\cdots(d-r+1)$ for the first $r$ readings. This proves
+the asserted generic sharpness.
+\end{proof}
+
+This is a finite-dimensional refinement of the differential
+primitive element problem. Compare J.~F.~Ritt and E.~R.~Kolchin's
+differential algebra and G.~Pogudin, \emph{A primitive element
+theorem for differential fields with a single derivation},
+for existence. The assertion concerns generic polynomial
+observations, not the least degree of a specially designed one:
+in the translation example the coefficients of a polynomial in
+$t$ can encode the $u_i$ successively. Pure transcendence degree
+requires $r$ readings but by itself cannot distinguish a finite
+cover of degree $r!$.
+
+\begin{theorem}[Partial observation]\label{partial}
+Let $L/k$ be finitely generated of transcendence degree $r$
+with $k$-derivation $D$, and let $v$ be a tuple in $L$ with
+$Dv\ne0$. For generic $P$ of degree $\le2r+1$,
+\[
+                     v\subset k(P(v),\ldots,D^r P(v)).
+\]
+\end{theorem}
+\begin{proof}
+On a smooth open model use pairs with $v(p)\ne v(q)$ and
+$Dv(p)\ne0$. Choose a linear form $s$ in $v$ separating the
+two values with $Ds(p)\ne0$. The polynomials
+$(s-s(q))^{r+1}(s-s(p))^j$, $0\le j\le r$, give triangular
+differences as before. Thus a general point has no partner
+with different $v$. To justify field descent even if there
+are positive-dimensional fibers, map first to the joint image
+of jets and $v$, then to jets alone. The first map covers a
+dense open of the joint image. Positive relative dimension or
+separable generic degree greater than one in the second map
+would give distinct joint points over general jets in that
+open, hence partners for general points. Thus the second map
+is birational.
+\end{proof}
+
+
+The companion \texttt{partial.md} improves the interpolation
+bound to $t+1$ where $t$ is the transcendence degree of the
+differential field generated by the selected readings. It also
+proves the linear bound for $t=1$. The simpler proof here suffices
+for the simultaneous application below.
+
+\section{Universal recovery in comparison fields}
+Call a competitor field $K\subset\C$ admissible for $(L,D)$
+if it contains $k$ and the intersection $L\cap K$ is stable under
+$D$. A sufficient condition is an extension of $D$ to $LK$
+preserving $K$. Theorems~\ref{full} and \ref{partial} give,
+for one choice of $P$ simultaneously for every such $K$,
+\[
+                P(v)\in K\quad\Longleftrightarrow\quad v\subset K .
+\]
+The analogous conclusion applies to algebraic closures if the
+derivation extends as specified, by unique extension to algebraic
+extensions in characteristic zero. The coefficients and reconstruction
+identities do not depend on the competitor.
+
+For an application, let $k=\overline{\Q}$ and take $L$ generated
+by all inverse comparison entries of one compatibly presented
+system in the sense of OpenAI, \emph{Monodromy and algebraic
+relations among periods}, December 11, 2026, Theorem 7.3. Assume
+that orbit assertion on all direct sums, as in the companion
+\texttt{period-recovery/README.md}, input (O). No verification of
+(O) is claimed here. If the connected arithmetic monodromy is
+nontrivial, take a nonzero rational Lie matrix in its descended
+group. Acting by left multiplication on the inverse comparison matrix
+it induces a derivation: the ideal of relations is killed modulo
+itself by differentiating the asserted orbit identities.
+Invertibility makes the derivation nonzero. For every competing
+system take the direct sum. The connected group projects onto
+the original one by Zariski density of the underlying arithmetic
+image and passage to identity components. Its Lie map is therefore
+surjective in characteristic zero, and rational linear equations
+give a rational lift. The resulting derivation on the compositum
+preserves both fields. This verifies admissibility, including
+for any collection of competitors by finite witnesses.
+
+Consequently a generic polynomial of degree at most $r+1$ in
+the entries forces rational recovery of the full comparison field
+in every competing comparison field, for $r=\operatorname{trdeg}_k L$.
+A generic polynomial of degree at most $2r+1$ in \emph{any selected
+rational readings} moved by at least one Lie element forces recovery
+of just those readings in the same membership sense, even if
+the readings do not themselves generate a stable field.
+This supplements the explicit weight encoding in the companion.
+A plain field $k(P(v))$ need not be admissible. If no nonzero
+direction is available the argument gives no such implication.
+
+\section{Forcing the same arguments of an exponential system}
+Assume complex Schanuel and the setup of \texttt{support.tex}.
+For clarity, $V$ is a finite rational space of complex arguments,
+$F$ the algebraic closure of $\Q(V,e^V)$ in $\C$, and tightness
+means $\operatorname{trdeg}_{\Q} F=\dim_\Q V$. The companion proves
+that the forms $\omega(b)=db-d(e^b)/e^b$ on any rational basis
+of a tight $V$ form an $F$-basis of ordinary differentials.
+For $v\subset F$, its least tight support is obtained by closing
+the rational coefficient support of $dv$ in this basis under the
+coefficient matrices of the operator $\omega(b)\mapsto db$.
+We need a different argument from ordinary primitive elements:
+a competing tight field need not be preserved by one chosen
+ambient derivation.
+
+\begin{lemma}\label{compress}
+Let $a$ be the dimension of the rational coefficient support
+of $dv$ before closing under matrices. If $a>0$, there are
+rational polynomials of degree at most $a$ in $v$ whose single
+differential has exactly this rational coefficient support.
+Indeed all rational choices outside a proper Zariski closed set
+work. Sums of univariate polynomials suffice.
+\end{lemma}
+\begin{proof}
+Use a rational basis of the support, and expand the differential
+columns of the finite list $v_i^j$, $1\le j\le a$,
+in a rational basis of the finite-dimensional rational span
+of their scalar entries. Thus we have one
+rational matrix of coefficient rows per monomial, with $a$
+columns. We want the matrix of a linear combination to have
+full column rank. Over $k$ consider a projective column
+$\lambda$ annihilated by that combination.
+Some matrix for $j=1$ acts nontrivially on $\lambda$, since
+their joint rank is $a$ over $\Q$ and hence over $k$.
+
+There is a subtlety: rationally independent scalars need not
+remain independent inside $F$ over $k$. Work in
+$F\otimes_\Q k$, where rational coordinates still detect zero.
+For the indicated $i$, contraction gives a nonzero $c$ there
+and $v_i$ is transcendental (otherwise $dv_i=0$).
+The $a$ vectors $j(v_i\otimes1)^{j-1}c$ are linearly independent
+over $k$: expand $c$ in a basis of $F$ over $\Q(v_i)$ and use
+that $\Q(v_i)\otimes_\Q k$ is a localization of the polynomial
+ring $k[T]$. Hence for each projective $\lambda$ the condition
+on polynomial coefficients has codimension at least $a$.
+The parameter $\lambda$ has dimension $a-1$. Incidence and
+projection show that rank loss is contained in a proper closed
+set. For rational coefficients the rank in these formal coordinates
+is exactly the desired rank.
+\end{proof}
+
+Thus for $a>0$ generic rational coefficients in the full space
+of polynomials of degree at most $a$ preserve the least tight
+support as well. For $a=0$ the tuple is algebraic and free.
+In particular \emph{one scalar} can force every argument of
+any given tight $V$: take the graph tuple, whose differentials
+span all forms. The construction does not claim rational recovery
+within an ordinary one-generator field.
+
+If a tuple is at once in a tight exponential presentation and
+a set of rational period readings moved as above, choose a generic
+rational polynomial of degree at most $\max(a,2r+1)$. The two
+nonempty opens intersect, and rational points are dense.
+This one reading tests containment of the tuple simultaneously
+against both classes of competitors. For example take logarithms
+of distinct positive rational primes together with the Tate
+period. They form a tight argument space by unique factorization,
+reality of the logarithms and Schanuel, since their exponentials
+are algebraic. They are Kummer readings with a Tate entry,
+which guarantees motion by the cyclotomic scalar action. In fact
+a sum of their squares already has full rational differential
+support by independence. The two conclusions use different
+hypotheses: rational coefficient support controls implicit
+exponential cost and Lie stability controls recovery inside
+geometric comparison fields.
+\end{document}

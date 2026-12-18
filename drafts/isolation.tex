@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Separating the roots that escape together\\
+\large Polynomial bit complexity for fixed-dimensional real exponential quantifiers}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite set given by exponential sign conditions can have roots
+much closer than any polynomial number of ordinary digits can
+resolve. We construct a polynomial list of existential descriptions,
+each defining at most one point and together accounting for the
+whole set. To do so we detach the fastest exponential arguments.
+The limiting systems have fewer exponentials and only finitely
+many centers. A linear dependence on argument size in an arithmetic
+logarithmic estimate forces each original point to be exponentially
+close to one of these centers. The same centers then provide
+Taylor polynomials of polynomial degree that distinguish all the
+points gathered there. Together with the preceding projection
+and decision results this gives a polynomial bit bound even for
+alternating unbounded real quantifiers, with fixed dimension and
+explicit degrees.
+\end{abstract}
+
+\section{Results and inputs}
+We consider sign tests on rational polynomials in real coordinates
+and the exponentials of individual coordinates. The budget $B\ge2$
+bounds degree, coefficient bit lengths and total formula length.
+All dimension bounds count the named variables. Unless stated
+otherwise, polynomial bounds are for each fixed dimension. We
+use the maximum norm and write $e^x$ for coordinatewise
+exponentiation.
+
+\begin{theorem}[Isolation by formulas]\label{isol}
+Given a finite set specified by a Boolean combination of these
+tests, we can in polynomial time list existential formulas of
+polynomial budget and bounded dimension whose solution sets in
+the original coordinates are singletons or empty, and whose
+union is exactly that set. The same holds for finite projections
+of arbitrary such sets given with their witnesses.
+\end{theorem}
+
+\begin{theorem}[Unbounded decision]\label{main}
+For every fixed $d$ the truth of prenex sentences with at most
+$d$ real variables, any prefix, and a Boolean combination of
+these tests is decidable in deterministic polynomial time in $B$.
+We can also produce a cylindrical tree of truth values and exact
+sample descriptions within that bound.
+\end{theorem}
+
+In particular a bounded number of additional nested exponential
+gates is allowed by introducing their arguments at the inner
+end of the prefix. This leaves open the costs for unbounded
+numbers of gates, varying dimension, and degrees supplied
+succinctly. All algorithmic statements are of the form
+$\forall d\,\exists$ a machine. We have no numerical value for
+the constant exponents from the arithmetic input.
+
+\paragraph{Dependencies.}
+The frontier input is OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6(ii), in the Kummer application of
+\texttt{measure.md} and \texttt{separation.tex}. We use the
+following companion results.
+\begin{enumerate}
+\item Weak stratification with independent equations, finite
+witness cutting, and finite-coordinate ordinary closure, all
+in polynomial format (\texttt{alternation.tex}, Section 1,
+and the unbounded cutting in \texttt{growth.tex}). Ordinary
+closure uses the Taylor tests of Gabrielov and Vorobjov.
+\item The short normals and finite tolerance theorems of
+\texttt{growth.tex}. Their two budgets are separated below.
+\item The projection closure construction, the chamber lemma,
+the polynomial existential algorithm and the cylindrical
+tree construction of \texttt{unbounded.tex}. We improve
+the lifting step of that tree.
+\end{enumerate}
+All the uses of real algebraic elimination or decomposition
+below are standard fixed-dimensional ones. The geometric
+bounds on degree and number of tests are independent of
+coefficient heights.
+
+\section{Linear dependence on the argument range}
+A bounded presentation is a projection of sign conditions inside
+a rational box. Its geometric budget $D\ge2$ bounds the degrees
+and number of operations and tests, ignoring the heights of
+constants. Let $A\ge D$ also bound the rational bit lengths
+including box endpoints. Let $S\ge1$ bound the absolute values
+of the coordinates used as exponential arguments. The other
+coordinates can be much larger. A set in $(0,1]^m$ is thin
+if its dimension is less than $m$.
+
+\begin{lemma}[Linear tolerance]\label{linear}
+For a thin bounded presentation $X\subset(0,1]^m$ every
+$x\in X$ satisfies
+\[
+        |a\cdot\log x|\le D^c S+A^c,\qquad
+                  a\in\Z^m,\quad 0<\|a\|\le D^c
+                  \tag{1}
+\]
+for some $a$, with $c$ depending only on dimensions.
+\end{lemma}
+\begin{proof}
+The estimate in \texttt{growth.tex} has right hand side
+$(A+S)^{O(1)}$ and row bound $D^{O(1)}$. Indeed one first
+chooses the rows from the geometric theorem and only then
+uses the arithmetic estimate on the compact minima for
+those lists of rows. We reduce to this version.
+
+Cut to finite witnesses for $x$ and use weak stratification.
+At a lift of $x$ let $n$ be the ambient dimension. There
+are $k\ge n-m+1$ independent equations there, because finite
+fibers preserve dimension. All costs are polynomial separately
+in $D,A$. Keep $x$ as ordinary coordinates, making equality
+copies if they are also exponential arguments. Write $z$
+for all the exponential arguments, initially of size at most
+$S$. We choose rational linear coordinates $(s,w)$ with
+\[
+                           z=Ls+Mw
+\]
+and integral combined matrix invertible over $\Q$. Start with
+$w=z$. In a candidate stage make sign changes for $w\ge0$,
+replace $e^{-w}$ by independent $y\in(0,1]^l$, $l=\dim w$,
+and clear positive monomial denominators. The lifted equations
+still have rank $k$ at the point since restriction back to the
+exponential graph recovers the independent equations up to
+nonvanishing factors.
+
+Keep just those equations with that rank condition and
+restrict $s$ to a box $[-P,P]$ in each coordinate, where
+$P\ge1$ will be an integer polynomially bounded in $A$.
+The remaining nonexponential coordinates may be given
+boxes large enough to contain the lift, of polynomial bit
+size in $A$. This includes $w$, by the original rational
+box and the coordinate changes. Impose $x\in(0,1]^m$.
+Projection to $(x,y)$ is thin since the rank locus has
+dimension $n+l-k<m+l$. The original estimate, whenever
+$\|s\|\le P$, gives
+\[
+           |a\cdot\log x-b\cdot w|\le (A+P)^{O(1)},
+       \quad (a,b)\in\Z^{m+l}\setminus\{0\},
+       \quad \|(a,b)\|\le H(D)
+                     \tag{2}
+\]
+with $H$ polynomial independent of $P$ and of the heights.
+
+Here is the choice of stage. Start with $P=1$. If some
+nonzero integral row $b$ of length at most the current
+$H(D)$ has $|b\cdot w|$ at most the right hand side in
+(2), adjoin that combination to the slow list $s$.
+Complete it by all but one of the coordinates of $w$, dropping
+a coordinate with nonzero coefficient. Divide all new
+coordinates by a common positive integer clearing denominators
+in the inverse substitution. Increase $P$ to cover the new
+slow list. The changes have entries and inverse entries
+bounded by a polynomial in $D$ by fixed-dimensional minors.
+All cleared degrees and subsequent row bounds remain polynomial
+in $D$, since each move removes one member of the fast list.
+All choices of $P$ are bounded by polynomials in $A$ by
+the same finite recursion. When no move is possible, (2)
+forces $a\ne0$, including when $l=0$. Now $\|w\|\le D^{O(1)}S$,
+which proves (1).
+\end{proof}
+
+\begin{corollary}\label{finite}
+For a finite scalar projection of such data, any nonzero
+value $v$ satisfies
+\[
+                      |v|\ge \exp(-D^c S-A^c).
+\]
+In particular this bound applies to nonzero differences on
+finite sets and to nonzero polynomial-exponential values
+there, charging their degrees and bits to the budgets.
+\end{corollary}
+\begin{proof}
+Retain $|v|$ in $(0,1]$ as an extra coordinate and use
+(1) with $m=1$. For differences first take two copies.
+\end{proof}
+
+The linear dependence matters even for $x_1=N$, $x_2=e^{-x_1}$.
+The bit size of $N$ alone would not give the bound by a
+polynomial in that size.
+
+\section{Finite centers}
+We work first with the regular roots of a square system
+$F(x,e^x)=0$ in $r$ real variables, of budget $B$. These
+are finite by o-minimality or Khovanskii's bound. The Jacobian
+for regularity differentiates on the exponential graph.
+Take an integral change $x=Ls+Mw$, as above, with $l=\dim w>0$,
+and write $z=(s,w)$ and $U=(L\ M)$. The entries and inverse
+entries are polynomially bounded in $B$. Replace $e^{-w}$ by
+$y\in(0,1]^l$ and clear positive denominators. In the variables
+$(z,y)$ take the resulting $r$ equations together with the
+condition that their joint Jacobian in all $r+l$ variables
+has rank $r$. Denote this set by $V$. No exponential of $w$
+occurs in $V$. At every regular root with $w\ge0$ the true lift
+$(z,e^{-w})$ belongs to $V$. Its dimension bound is $\dim V\le l$.
+
+\begin{lemma}[Centers of a sector]\label{center}
+There is an integer $H_0$ polynomial in the geometric format
+of $V$ with the following properties. Choose one orientation
+of each pair of opposite nonzero integral rows of norm at
+most $H_0$, including the positive unit rows. Let $K$ consist
+of all $z$ such that $(z,0,0)$ belongs to the ordinary closure
+of
+\[
+ (z,y)\in V,\qquad 0<\rho\le1,\qquad
+              y^\lambda\le\rho\ \text{ for all oriented rows}.
+                   \tag{3}
+\]
+Then $K$ is finite, has polynomial cardinality and has a
+polynomial sign description using only the exponentials of $s$.
+
+Moreover, restrict $z$ in $V$ to any rational box. With
+$D,A,S$ the budgets of this restricted set, every point of
+$V$ in the box above the chamber
+\[
+        \lambda\cdot(-\log y)>D^c S+A^c
+                 \quad\text{for all these rows}           \tag{4}
+\]
+lies on a continuous section over the chamber staying
+in that box. Here $H_0$ can be chosen independently of all
+box heights.
+\end{lemma}
+\begin{proof}
+Use the proof of the chamber lemma of \texttt{unbounded.tex}
+with the improved tolerance (1). We need the section through
+a specified point. No finite witness cutting is necessary.
+Stratify $V$ restricted to the closed box into smooth basic
+pieces of constant projection rank to $y$. A piece of rank
+below $l$ has thin image, and every rank $l$ piece has
+dimension $l$, hence projects by a local diffeomorphism.
+The missing frontier of each such piece has dimension
+less than $l$. Its projection is thin too. The number and
+degrees of the descriptions of these thin sets, before
+projection, are polynomial in $D$, their coefficient bit
+lengths polynomial in $A$, and their argument bound remains
+$S$. Choose $H_0$ and $c$ large enough for all of them in
+(1). This choice precedes the imposition of any sector
+inequalities. Over (4) only the full rank pieces occur.
+Each is proper there by compactness and the missing frontier
+exclusion. Thus each nonempty piece over (4) is a covering
+of a contractible region, by convexity after taking logarithms.
+The required section follows.
+
+Apply ordinary closure by the Taylor tests to (3) in all
+coordinates, at finite points. Its costs are polynomial,
+and differentiating never introduces exponentials of $w$.
+For finiteness take any finite number of distinct members
+of $K$, enclosing them in disjoint closed rational boxes
+with the members in the interiors. Put all these boxes
+in a larger rational box. For each small box (3) gives points
+arbitrarily deep in the same chamber. Thus over a common $y$
+sufficiently deep in that chamber there is at least one
+point of $V$ in every small box. To see existence of such
+a $y$ just use (3) for any one box with sufficiently small
+$\rho$. Take the depth also sufficient for the larger box.
+In the larger box the fiber is finite by the rank argument
+and contains only polynomially many points, uniformly in the
+box and in $y$, by the real Pfaffian bound on the
+zero-dimensional smooth pieces of the fiber. This bounds the
+cardinality of every finite subset of $K$.
+\end{proof}
+
+\paragraph{A second list of rows.}
+Take the product of $V$ with its finite center set $K$,
+using a fresh variable $q$ for a center and imposing
+\[
+                    \delta=\|z-q\|,\qquad 0<\delta\le1.
+\]
+Its projection to $(y,\delta)$ is thin by dimension. Restrict
+$z,q$ to rational boxes. Lemma~\ref{linear} gives
+\[
+       |a\cdot(-\log y)+b\log\delta|\le D_1^c S_1+A_1^c,
+        \quad (a,b)\ne0,\quad \|(a,b)\|\le H_1,            \tag{5}
+\]
+where $D_1,A_1,S_1$ are the corresponding budgets and
+$H_1\ge H_0$ is polynomial in the geometric format, uniformly
+over the boxes and the orientations. In particular $S_1$
+only counts slow coordinates. The larger list of rows of
+norm up to $H_1$ will be used to locate a root. We do
+\emph{not} use that larger list in (3).
+
+\section{Exponential proximity}
+\begin{lemma}\label{proximity}
+There are fixed integers $N,h$ and a polynomial-time
+construction of polynomially many changes $U$ and finite
+center sets $K$ as above such that each regular root $x$
+of size $T=\|x\|\ge B^N$ satisfies
+\[
+                       \|x-Uq\|\le \exp(-T/B^h)
+                   \quad\text{for some }U,\ q\in K.       \tag{6}
+\]
+Each $K$ has strictly fewer exponential arguments than the
+original system.
+\end{lemma}
+\begin{proof}
+Make the finite tree of possible changes starting from
+$w=x$. At stage $j=\dim s$ compute $H_0$ and $H_1$ as above,
+using bounds common to all choices of coordinate signs.
+A possible next stage transfers any one nonzero row of norm
+at most $H_1$ from the fast to the slow list, using the
+completion and division of Lemma~\ref{linear}. Only stages
+with $l>0$ give center sets. For each such stage enumerate
+the possible strict orientations realized on $w>0$ by the
+linear hyperplane arrangement for the first list. This
+takes polynomial time by real algebraic decomposition in
+fixed dimension. Together with fixed-dimensional minors
+and the bounded depth of the tree, this shows that every
+geometric budget, row bound, matrix norm, inverse matrix
+norm and original bit budget in these constructions is at
+most $B^p$ for some fixed $p$.
+
+At a root of size $T$ we use rational boxes centered within
+a small fixed distance of $z=U^{-1}x$. Specifically choose
+closed boxes of diameter at most $1/2$ containing $z$ in
+their interiors by rounding on a constant mesh. The endpoints
+have $O(\log T+\log B)$ bits. For $q$ use the same box.
+For some fixed $p$ enlarged as necessary, the two right
+hand sides in (4) and (5) are bounded by
+\[
+             B^p(1+\|s\|)+(B+\log(2+T))^p .             \tag{7}
+\]
+This estimate concerns the whole respective boxes, with
+$s$ taken at the original root. In particular it is independent
+of how large a ray parameter we will subsequently use in $y$.
+
+Choose positive integers $a_j,b_j$, $0\le j<r$, satisfying
+\[
+    b_j>a_j+2p+6,\qquad a_j>b_{j+1}+1\quad(j<r-1),
+                  \qquad a_{r-1}>p+5 ,
+\]
+increasing $p$ first to absorb dimension factors. For a root
+as in the statement there is a stage at which
+\[
+       \|s\|\le T/B^{b_j},\qquad
+       |\lambda\cdot w|\ge T/B^{a_j}
+                   \quad (0<\|\lambda\|\le H_1,\ \lambda\in\Z^l).
+                                                            \tag{8}
+\]
+Indeed the initial slow list is empty. Every failing row
+can be adjoined to it within the next bound. Exhausting
+all rows would imply $T\le B^p T/B^{a_{r-1}}<T$, by the
+inverse substitution bound, also included for the final
+change. Change signs so $w>0$ and choose the orientations
+realized there. With $L_*=T/B^{a_j}$, (7) is less than
+$L_*/(8B^p)$ for all $T\ge B^N$, taking $N$ sufficiently large.
+
+Use the section of Lemma~\ref{center} through the root and
+the ray $y(t)=e^{-tw}$, $1\le t<\infty$. This gives a
+continuous $z(t)$ in the box with $z(1)=z$. Every limit
+point along $t\to\infty$ belongs to $K$ by (3), for all
+the oriented row values grow at least as $t L_*$. Choose
+one such limit point $q$. For $0<\delta(t)=\|z(t)-q\|\le1$
+apply (5). If $a=0$ then $-\log\delta(t)\le L_*/(8H_1)$.
+If $a\ne0$ then $|a\cdot tw|\ge t L_*$, so
+\[
+                       -\log\delta(t)\ge 7t L_*/(8 H_1).
+\]
+Continuity and the existence of a subsequence
+converging to $q$ force $\delta(1)\le\exp(-7L_*/(8 H_1))$.
+This argument includes zeros of the distance by the intermediate
+value theorem on the distance itself. Multiplication by $U$
+now gives (6) after increasing $N,h$.
+\end{proof}
+
+\section{Local algebra distinguishes the points}
+We recall two elementary facts about labels. A label is a
+formula whose projection to the coordinates in question
+has at most one point. Witnesses in it need not be unique.
+
+\begin{itemize}
+\item For a semialgebraic family over parameters we may
+simultaneously label all isolated points in every fiber by
+a polynomial list, with parameters, in bounded dimension.
+Indeed make a cylindrical semialgebraic decomposition in
+parameter-first order. Any cell containing an isolated
+fiber point is a succession of sections above its parameter
+cell. Such cells each have at most one point in every fiber.
+Use the usual real algebraic cell descriptions, or use
+derivative signs in the lifts to specify the sections.
+Costs are polynomial also for parameters treated as variables
+in fixed dimension.
+\item If a finite sign set uses just $j$ exponential arguments,
+one may first project to those $j$ arguments by ordinary
+algebraic elimination, treating their exponentials as
+parameters, then specialize. Over each labeled argument
+tuple the remaining coordinates form a finite semialgebraic
+fiber and are labeled by the first fact. Degrees and costs
+are polynomial. Thus induction in the number of exponential
+arguments need only treat a finite set in its argument space.
+\end{itemize}
+
+\begin{lemma}[Taylor separation]\label{taylor}
+For all regular roots covered by (6), a label of the center
+$q$ suffices to construct a polynomial list of labels covering
+the roots attached to it. The costs are polynomial in $B$
+and the incoming label budget, with boundedly many additional
+variables.
+\end{lemma}
+\begin{proof}
+Write $f(x)=F(x,e^x)$. At any regular root $x$ of norm
+$T\ge B^N$, its Jacobian has
+\[
+                      \|Df(x)^{-1}\|\le \exp(B^k T)
+                                                            \tag{9}
+\]
+for a fixed $k$. Indeed the regular roots in the integer
+box of radius $\lceil 2T\rceil$ form a finite set. Apply
+Corollary~\ref{finite} to the nonzero determinant, for which
+$D=B^{O(1)},\ S\le 3T,\ A=B^{O(1)}+O(\log T)$.
+Cofactors and first and second derivatives in a unit
+neighborhood of $x$ are bounded above by $\exp(B^k T)$
+by elementary differentiation, after increasing $k$.
+The same corollary applied to nonzero coordinate differences
+shows that distinct regular roots in this box are at distance
+at least $\exp(-B^k T)$.
+
+Put $c=Uq$ and $R=\|c\|$. For a covered root $T/2\le R\le 2T$,
+increasing $N$ if necessary. Take an integer $L=B^{k+5}$
+and $\eta=\exp(-LR)$. Use the Taylor polynomial $P_c$ of
+$f$ at $c$ of total degree $M=B^m$ for a sufficiently large
+fixed $m$. Its coefficients are polynomials over $\Q$ in
+$c,e^c$, of polynomial degree and bit lengths by graph
+differentiation and division by factorials. On the ball
+$\|v-x\|\le\eta$ we have
+\[
+   \|P_c(v)-f(v)\|+\|DP_c(v)-Df(v)\|\le \exp(-4LT).        \tag{10}
+\]
+Indeed $f$ is entire and bounded by $\exp(B^{k'}T)$ on the
+complex unit polydisc about $c$, for fixed $k'$. The evaluation
+radius about $c$ is at most $2\exp(-T/B^h)$ by (6). The
+Cauchy coefficient bound and summation of the tail and its
+first derivatives give (10) since the number of terms at
+degree $i$ is polynomial in $i$ in fixed dimension. Choose
+$m$ so that $M/B^h$ dominates $B^{k'}+4L$ by a sufficiently
+large constant factor and take $N$ large enough for the
+radius estimate.
+
+It follows that $P_c$ has a nonsingular real zero $\xi$
+within $\eta$ of $x$. For detail, the map
+$v\mapsto v-Df(x)^{-1}P_c(v)$ moves the center $x$ by
+less than $\eta/4$ and has derivative of norm less than
+$1/2$ on the ball, by (9), (10) and the second derivative
+bound. It has a fixed point there and the derivative estimate
+implies nonsingularity. Matrix norms here are the induced
+ones, absorbing fixed dimension factors.
+
+Use the parametric algebraic labels for the nonsingular
+zeros of $P_c$, treating $c,e^c$ as parameters. For each
+one require a regular root $x$ of the original system with
+$\|x-\xi\|\le\eta$. This yields at most one $x$: if a
+covered root is present the separation estimate above suffices.
+For arbitrary auxiliary labels guard the test by
+$R\ge B^N/2$ and $\|x-c\|\le1$. Then all candidates lie
+in a box of radius $\lceil 3R\rceil$, and the same separation
+bound with $R$ in place of $T$ applies, enlarging $k$ at
+the outset. This ensures uniqueness even for labels of
+unneeded Taylor zeros. The guard retains every required
+root. All tests stay in polynomial format: split the maximum
+and signs in $R$ and use $\exp(-L R)$ as a Laurent monomial
+in $e^q$ via the integral matrix $U$, clearing positive
+denominators. The exponential coordinates of $q$ can all be
+used in this final test, after the induction has labeled
+$q$. No new isolation problem for them is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{isol}]
+Induct on the number of exponential arguments. The two
+semialgebraic labeling facts start the induction and reduce
+the finite-set problem to a set in argument space. By weak
+stratification of that finite set, polynomially many square
+systems suffice, keeping their regular roots and intersecting
+back with the given sign tests. Indeed the strata are
+zero-dimensional and the local independent equations have
+full rank. We use their own polynomial formats as $B$.
+
+On the box of radius $B^N$, regular roots have pairwise
+separation at least $\exp(-B^{O(1)})$ by
+Corollary~\ref{finite}. Isolate them by dyadic subdivision
+and bounded existential queries, keeping only occupied boxes.
+Use half-open boxes or split boundary faces separately.
+There are polynomially many roots by Khovanskii's theorem,
+hence polynomially many occupied boxes at every level, and
+polynomially many levels suffice. These rational boxes give
+labels. For all remaining roots construct the center sets
+of Lemma~\ref{proximity}. Each is finite with fewer exponential
+arguments and so admits labels by induction. Apply
+Lemma~\ref{taylor} and intersect with the original tests.
+The number of levels of recursion is bounded by dimension.
+This proves the finite-set claim at polynomial cost and with
+bounded witness dimension.
+
+Finally, for a finite projection, cut within the original
+source to finite witnesses over every retained tuple, as
+in \texttt{growth.tex}. The resulting source is finite.
+Label it and project each label, which preserves the
+singleton-or-empty property. This proves the theorem.
+\end{proof}
+
+\section{All quantifier patterns}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the cylindrical algorithm at the end of \texttt{unbounded.tex}. Its compactifications,
+weak stratifications, fiber cutting, rank and product tests,
+projection closure and construction of exceptional sets
+have polynomial costs in the incoming budget for bounded
+dimension. All existential tests have the same bound by
+the one-box reduction in that paper. It remains to implement
+stack sampling without writing exponentially many digits.
+
+At a base sample given by an existential label, the possible
+section heights form a finite projection by the sheet
+construction. Include the two endpoints. Name all its values
+using Theorem~\ref{isol}. Remove empty labels, compare and
+sort the remaining values and identify duplications by
+existential tests on pairs of labels. A label in the open
+band between consecutive distinct values is obtained by
+taking their arithmetic mean in compactified coordinates.
+Thus throughout the tree we use only polynomially many labels,
+each of polynomial size and bounded witness dimension. More
+precisely each lifting level uses fixed-arity combinations
+of the incoming descriptions, including the definitions of
+the base samples. A polynomial list of unions uses the same
+witness coordinates by padding. The number of levels and
+dimensions in the construction are bounded in terms of $d$.
+This gives polynomial bit cost for the entire tree including
+its sample tests. Truth is then computed from the inside
+out, since every child cell is present over every point of
+its parent and the signs are constant on the terminal cells.
+\end{proof}
+
+\paragraph{An example of the distinction.}
+Let $a=2^n$, $b=e^a$ and require $(v-b)^2=e^{-2b}$.
+There are two $v$ values at distance $2e^{-b}$, with all
+input degrees bounded and input bits $O(n)$. They have the
+same limiting center when the fastest exponential is detached.
+A Taylor label with that center as parameter distinguishes
+the two signs of $v-b$. The proof above supplies a uniform
+substitute for this elementary sign choice in arbitrary
+fixed dimension, including when the limiting equations are
+singular. The two roots illustrate why direct production
+of ordinary isolating dyadics is a different task.
+
+\end{document}
+
